@@ -1,0 +1,17 @@
+{
+  "name": "practical-3-generic-service-layer",
+  "version": "1.0.0",
+  "description": "Практична робота №3: Узагальнення, декоратори та утиліти типів TypeScript (варіант 5 — онлайн-аптека)",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "license": "ISC",
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}
