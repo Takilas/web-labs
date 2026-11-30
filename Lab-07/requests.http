@@ -1,0 +1,117 @@
+@host = http://localhost:3000
+@json = application/json
+
+### ===== Створення 5 тестових записів (разом із 2 початковими буде 7) =====
+
+# @name create1
+POST {{host}}/medicines
+Content-Type: {{json}}
+
+{ "title": "Ібупрофен", "price": 120, "dosageMg": 400, "isPrescriptionRequired": false, "expirationDate": "2028-02-15" }
+
+###
+POST {{host}}/medicines
+Content-Type: {{json}}
+
+{ "title": "Цитрамон П", "price": 45, "dosageMg": 240, "isPrescriptionRequired": false, "expirationDate": "2028-09-30" }
+
+###
+POST {{host}}/medicines
+Content-Type: {{json}}
+
+{ "title": "Нурофен Форте", "price": 160, "dosageMg": 200, "isPrescriptionRequired": false, "expirationDate": "2027-12-01" }
+
+###
+# @name createAspirin
+POST {{host}}/medicines
+Content-Type: {{json}}
+
+{ "title": "Аспірин", "price": 70, "dosageMg": 500, "isPrescriptionRequired": false, "expirationDate": "2028-06-30" }
+
+###
+POST {{host}}/medicines
+Content-Type: {{json}}
+
+{ "title": "Лоратадин", "price": 95, "dosageMg": 10, "isPrescriptionRequired": true, "expirationDate": "2028-01-01" }
+
+### ===== Пагінація =====
+
+### Сторінка 1: рівно 3 записи + meta (total, page, limit, totalPages)
+GET {{host}}/medicines?page=1&limit=3
+
+### Сторінка 2
+GET {{host}}/medicines?page=2&limit=3
+
+### Остання сторінка (1 запис)
+GET {{host}}/medicines?page=3&limit=3
+
+### ===== Пошук і сортування =====
+
+### Пошук за підрядком без урахування регістру (ILike)
+GET {{host}}/medicines?search=пара
+
+### Сортування за ціною за зростанням
+GET {{host}}/medicines?sortBy=price&order=ASC&limit=4
+
+### Некоректні параметри -> 400
+GET {{host}}/medicines?page=0&limit=500&sortBy=hack
+
+### ===== Soft Delete =====
+
+### Отримання одного запису за id
+@aspirinId = {{createAspirin.response.body.id}}
+GET {{host}}/medicines/{{aspirinId}}
+
+### Часткове оновлення (slug перераховується)
+PATCH {{host}}/medicines/{{aspirinId}}
+Content-Type: {{json}}
+
+{ "title": "Аспірин Кардіо", "price": 82.5 }
+
+### М'яке видалення -> 204 No Content
+DELETE {{host}}/medicines/{{aspirinId}}
+
+### Загальна видача: запису немає, total зменшився на 1
+GET {{host}}/medicines
+
+### Видалений запис за id -> 404
+GET {{host}}/medicines/{{aspirinId}}
+
+### Відновлення -> 200
+PATCH {{host}}/medicines/{{aspirinId}}/restore
+
+### Запис знову в каталозі, total збільшився
+GET {{host}}/medicines
+
+### Повторне відновлення -> 409 Conflict
+PATCH {{host}}/medicines/{{aspirinId}}/restore
+
+### ===== Перевірки валідації id =====
+
+### Не UUID -> 400
+GET {{host}}/medicines/123
+
+### Валідний UUID, якого немає в БД -> 404
+GET {{host}}/medicines/00000000-0000-4000-8000-000000000000
+
+### ===== Замовлення на товар із БД (Lab-05 + PostgreSQL) =====
+
+### 201: subtotal 240, податок 20% = 48, total = 288
+POST {{host}}/orders
+Content-Type: {{json}}
+
+{
+  "productId": "{{create1.response.body.id}}",
+  "quantity": 2,
+  "customerEmail": "student@college.edu"
+}
+
+### Неіснуючий товар -> 404
+POST {{host}}/orders
+Content-Type: {{json}}
+
+{
+  "productId": "00000000-0000-4000-8000-000000000000",
+  "quantity": 1,
+  "customerEmail": "student@college.edu"
+}
