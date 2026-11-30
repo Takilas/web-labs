@@ -1,0 +1,49 @@
+@host = http://localhost:3000
+
+### 1. Створення товару: у відповіді має з'явитися поле slug (201 Created)
+POST {{host}}/medicines
+Content-Type: application/json
+
+{
+  "title": "Цитрамон П (Форте)",
+  "price": 45,
+  "dosageMg": 240,
+  "isPrescriptionRequired": false,
+  "expirationDate": "2028-09-30"
+}
+
+### 2. Список товарів (2 початкові з OnModuleInit + створені, у кожного є slug)
+GET {{host}}/medicines
+
+### 3. Створення замовлення (201): subtotal = 85 * 2 = 170, податок 20% = 34, total = 204
+POST {{host}}/orders
+Content-Type: application/json
+
+{
+  "productId": "1",
+  "quantity": 2,
+  "customerEmail": "student@college.edu"
+}
+
+### 4. Замовлення з неіснуючим productId (404 Not Found)
+POST {{host}}/orders
+Content-Type: application/json
+
+{
+  "productId": "non-existent-id",
+  "quantity": 1,
+  "customerEmail": "student@college.edu"
+}
+
+### 5. Некоректна кількість (400 Bad Request)
+POST {{host}}/orders
+Content-Type: application/json
+
+{
+  "productId": "1",
+  "quantity": 0,
+  "customerEmail": "student@college.edu"
+}
+
+### 6. Список оформлених замовлень
+GET {{host}}/orders
