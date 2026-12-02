@@ -1,0 +1,4 @@
+1 migrations are new migrations must be executed.
+Migration AddStorageConditions1796021945394 has been executed successfully.
+Таблиці після повторного run: active_substances, manufacturers, medicine_active_substances, medicines, migrations, storage_conditions
+Записи в migrations: CreateRelations1796021804122, AddActiveSubstances1796021849047, AddStorageConditions1796021945394

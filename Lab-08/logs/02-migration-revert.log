@@ -1,0 +1,2 @@
+Migration AddStorageConditions1796021945394 has been reverted successfully.
+Таблиці після revert: active_substances, manufacturers, medicine_active_substances, medicines, migrations

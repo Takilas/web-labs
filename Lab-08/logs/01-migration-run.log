@@ -1,0 +1,6 @@
+0 migrations are already loaded in the database.
+3 migrations were found in the source code.
+3 migrations are new migrations must be executed.
+Migration CreateRelations1796021804122 has been executed successfully.
+Migration AddActiveSubstances1796021849047 has been executed successfully.
+Migration AddStorageConditions1796021945394 has been executed successfully.

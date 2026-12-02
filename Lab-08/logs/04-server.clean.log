@@ -1,0 +1,25 @@
+> online-store@0.0.1 start
+> nest start
+AM     LOG [NestFactory] Starting Nest application...
+AM     LOG [InstanceLoader] TypeOrmModule dependencies initialized +28ms
+AM     LOG [InstanceLoader] AppModule dependencies initialized +0ms
+AM     LOG [InstanceLoader] TypeOrmCoreModule dependencies initialized +55ms
+AM     LOG [InstanceLoader] TypeOrmModule dependencies initialized +0ms
+AM     LOG [InstanceLoader] TypeOrmModule dependencies initialized +0ms
+AM     LOG [InstanceLoader] ManufacturersModule dependencies initialized +0ms
+AM     LOG [InstanceLoader] MedicinesModule dependencies initialized +0ms
+AM     LOG [RoutesResolver] AppController {/}: +4ms
+AM     LOG [RouterExplorer] Mapped {/, GET} route +3ms
+AM     LOG [RoutesResolver] ManufacturersController {/manufacturers}: +0ms
+AM     LOG [RouterExplorer] Mapped {/manufacturers, GET} route +0ms
+AM     LOG [RouterExplorer] Mapped {/manufacturers, POST} route +1ms
+AM     LOG [RoutesResolver] MedicinesController {/medicines}: +0ms
+AM     LOG [RouterExplorer] Mapped {/medicines, GET} route +0ms
+AM     LOG [RouterExplorer] Mapped {/medicines/:id, GET} route +1ms
+AM     LOG [RouterExplorer] Mapped {/medicines/:id/aggregate, GET} route +0ms
+AM     LOG [RouterExplorer] Mapped {/medicines, POST} route +1ms
+AM     LOG [RouterExplorer] Mapped {/medicines/transactional, POST} route +0ms
+AM     LOG [RouterExplorer] Mapped {/medicines/:id/full, PUT} route +0ms
+AM     LOG [RouterExplorer] Mapped {/medicines/:id, PATCH} route +1ms
+AM     LOG [RouterExplorer] Mapped {/medicines/:id, DELETE} route +0ms
+AM     LOG [NestApplication] Nest application successfully started +1ms

@@ -1,0 +1,27 @@
+
+> online-store@0.0.1 start
+> nest start
+
+[Nest] 1729  - 11/30/2026, 7:00:47 AM     LOG [NestFactory] Starting Nest application...
+[Nest] 1729  - 11/30/2026, 7:00:47 AM     LOG [InstanceLoader] TypeOrmModule dependencies initialized +28ms
+[Nest] 1729  - 11/30/2026, 7:00:47 AM     LOG [InstanceLoader] AppModule dependencies initialized +0ms
+[Nest] 1729  - 11/30/2026, 7:00:47 AM     LOG [InstanceLoader] TypeOrmCoreModule dependencies initialized +55ms
+[Nest] 1729  - 11/30/2026, 7:00:47 AM     LOG [InstanceLoader] TypeOrmModule dependencies initialized +0ms
+[Nest] 1729  - 11/30/2026, 7:00:47 AM     LOG [InstanceLoader] TypeOrmModule dependencies initialized +0ms
+[Nest] 1729  - 11/30/2026, 7:00:47 AM     LOG [InstanceLoader] ManufacturersModule dependencies initialized +0ms
+[Nest] 1729  - 11/30/2026, 7:00:47 AM     LOG [InstanceLoader] MedicinesModule dependencies initialized +0ms
+[Nest] 1729  - 11/30/2026, 7:00:47 AM     LOG [RoutesResolver] AppController {/}: +4ms
+[Nest] 1729  - 11/30/2026, 7:00:47 AM     LOG [RouterExplorer] Mapped {/, GET} route +3ms
+[Nest] 1729  - 11/30/2026, 7:00:47 AM     LOG [RoutesResolver] ManufacturersController {/manufacturers}: +0ms
+[Nest] 1729  - 11/30/2026, 7:00:47 AM     LOG [RouterExplorer] Mapped {/manufacturers, GET} route +0ms
+[Nest] 1729  - 11/30/2026, 7:00:47 AM     LOG [RouterExplorer] Mapped {/manufacturers, POST} route +1ms
+[Nest] 1729  - 11/30/2026, 7:00:47 AM     LOG [RoutesResolver] MedicinesController {/medicines}: +0ms
+[Nest] 1729  - 11/30/2026, 7:00:47 AM     LOG [RouterExplorer] Mapped {/medicines, GET} route +0ms
+[Nest] 1729  - 11/30/2026, 7:00:47 AM     LOG [RouterExplorer] Mapped {/medicines/:id, GET} route +1ms
+[Nest] 1729  - 11/30/2026, 7:00:47 AM     LOG [RouterExplorer] Mapped {/medicines/:id/aggregate, GET} route +0ms
+[Nest] 1729  - 11/30/2026, 7:00:47 AM     LOG [RouterExplorer] Mapped {/medicines, POST} route +1ms
+[Nest] 1729  - 11/30/2026, 7:00:47 AM     LOG [RouterExplorer] Mapped {/medicines/transactional, POST} route +0ms
+[Nest] 1729  - 11/30/2026, 7:00:47 AM     LOG [RouterExplorer] Mapped {/medicines/:id/full, PUT} route +0ms
+[Nest] 1729  - 11/30/2026, 7:00:47 AM     LOG [RouterExplorer] Mapped {/medicines/:id, PATCH} route +1ms
+[Nest] 1729  - 11/30/2026, 7:00:47 AM     LOG [RouterExplorer] Mapped {/medicines/:id, DELETE} route +0ms
+[Nest] 1729  - 11/30/2026, 7:00:47 AM     LOG [NestApplication] Nest application successfully started +1ms

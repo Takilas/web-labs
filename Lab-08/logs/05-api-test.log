@@ -1,0 +1,63 @@
+
+> online-store@0.0.1 test:api
+> node scripts/api-test.mjs
+
+=== ТЕСТУВАННЯ ЗВ'ЯЗКІВ, ТРАНЗАКЦІЙ ТА QUERYBUILDER ===
+[1] ✓ Створення фармкомпанії (довідник 1:M)
+    POST /manufacturers -> 201 Created
+    {"id":"1fba0cd3-25d4-4fcb-bb78-f4842f0815f8","name":"Ромашка Фарм","country":"Україна"}
+[2] ✓ Створення ліків із посиланням на фармкомпанію (M:1)
+    POST /medicines -> 201 Created
+    {"id":"0824193a-f5d1-49c3-809a-dfabe2018576","title":"Ібупрофен","price":"120.00","dosageMg":400,"isPrescriptionRequired":false,"expirationDate":"2028-02-15","m…
+[3] ✓ Отримання ліків з вкладеним об'єктом manufacturer (relations)
+    GET /medicines/0824193a-f5d1-49c3-809a-dfabe2018576 -> 200 OK
+    {"id":"0824193a-f5d1-49c3-809a-dfabe2018576","title":"Ібупрофен","price":"120.00","dosageMg":400,"isPrescriptionRequired":false,"expirationDate":"2028-02-15","m…
+[4] ✓ Створення з M:N, cascade зберігає нові речовини
+    POST /medicines -> 201 Created
+    {"id":"6c5c213a-dd22-48dd-baa3-4c808c6fc031","title":"Цитрамон","price":"45.00","dosageMg":240,"isPrescriptionRequired":false,"expirationDate":"2028-09-01","man…
+[5] ✓ Фільтр через QueryBuilder: речовина за назвою (без урахування регістру)
+    GET /medicines?substance=парацетамол -> 200 OK
+    [{"id":"6c5c213a-dd22-48dd-baa3-4c808c6fc031","title":"Цитрамон","price":"45.00","dosageMg":240,"isPrescriptionRequired":false,"expirationDate":"2028-09-01","ma…
+[6] ✓ Фільтр повертає ПОВНИЙ список речовин (не обрізаний фільтром)
+    GET /medicines?substance=Парацетамол -> 200 OK
+    [{"id":"6c5c213a-dd22-48dd-baa3-4c808c6fc031","title":"Цитрамон","price":"45.00","dosageMg":240,"isPrescriptionRequired":false,"expirationDate":"2028-09-01","ma…
+[7] ✓ Фільтр за id речовини (UUID)
+    GET /medicines?substance=ab509db7-393d-4429-ad15-1a69b27c2bce -> 200 OK
+    [{"id":"6c5c213a-dd22-48dd-baa3-4c808c6fc031","title":"Цитрамон","price":"45.00","dosageMg":240,"isPrescriptionRequired":false,"expirationDate":"2028-09-01","ma…
+[8] ✓ Фільтр без параметра -> 400
+    GET /medicines -> 400 Bad Request
+    {"message":"Вкажіть параметр substance (id або назва діючої речовини)","error":"Bad Request","statusCode":400}
+[9] ✓ Створення через транзакцію: ліки + 1:1 + M:N (201)
+    POST /medicines/transactional -> 201 Created
+    {"id":"48cb477b-aead-4530-a520-cd2840843030","title":"Аспірин","price":"70.00","dosageMg":500,"isPrescriptionRequired":false,"expirationDate":"2027-08-01","manu…
+[10] ✓ Імітація збою в транзакції після збереження -> відкат (400)
+    POST /medicines/transactional?simulateFailure=true -> 400 Bad Request
+    {"message":"Імітація збою після збереження частини даних. Транзакцію відкочено.","error":"Bad Request","statusCode":400}
+[11] ✓ Перевірка БД: після відкату рядків не додано
+    medicines: 3 -> 3; речовина «ТестоваРечовина» у БД: 0 рядків
+[12] ✓ Від'ємна ціна в транзакції -> відкат (400)
+    POST /medicines/transactional -> 400 Bad Request
+    {"message":"Ціна не може бути від'ємною. Транзакцію відкочено.","error":"Bad Request","statusCode":400}
+[13] ✓ Агрегат: 1:1 + 1:M + M:N одним запитом QueryBuilder
+    GET /medicines/48cb477b-aead-4530-a520-cd2840843030/aggregate -> 200 OK
+    {"id":"48cb477b-aead-4530-a520-cd2840843030","title":"Аспірин","price":"70.00","dosageMg":500,"isPrescriptionRequired":false,"expirationDate":"2027-08-01","manu…
+[14] ✓ Повне оновлення з транзакцією (PUT /:id/full, успіх)
+    PUT /medicines/6c5c213a-dd22-48dd-baa3-4c808c6fc031/full -> 200 OK
+    {"id":"6c5c213a-dd22-48dd-baa3-4c808c6fc031","title":"Цитрамон Форте","price":"55.00","dosageMg":500,"isPrescriptionRequired":false,"expirationDate":"2028-09-01…
+[15] ✓ Повне оновлення з імітацією збою -> відкат, дані не змінено
+    PUT /medicines/6c5c213a-dd22-48dd-baa3-4c808c6fc031/full?simulateFailure=true -> 400 Bad Request
+    {"message":"Імітація збою. Оновлення відкочено.","error":"Bad Request","statusCode":400}
+[16] ✓ Перевірка, що після відкату збережено попередні дані
+    GET /medicines/6c5c213a-dd22-48dd-baa3-4c808c6fc031 -> 200 OK
+    {"id":"6c5c213a-dd22-48dd-baa3-4c808c6fc031","title":"Цитрамон Форте","price":"55.00","dosageMg":500,"isPrescriptionRequired":false,"expirationDate":"2028-09-01…
+[17] ✓ Часткове оновлення (PATCH лише price)
+    PATCH /medicines/6c5c213a-dd22-48dd-baa3-4c808c6fc031 -> 200 OK
+    {"id":"6c5c213a-dd22-48dd-baa3-4c808c6fc031","title":"Цитрамон Форте","price":60,"dosageMg":500,"isPrescriptionRequired":false,"expirationDate":"2028-09-01","ma…
+[18] ✓ Видалення ліків (204 No Content)
+    DELETE /medicines/48cb477b-aead-4530-a520-cd2840843030 -> 204 No Content
+[19] ✓ Каскад: умови зберігання 1->0, записи M:N 1->0
+[20] ✓ Видалення неіснуючого запису -> 404
+    DELETE /medicines/00000000-0000-0000-0000-000000000000 -> 404 Not Found
+    {"message":"Лікарський засіб з ID 00000000-0000-0000-0000-000000000000 не знайдено","error":"Not Found","statusCode":404}
+
+=== ПІДСУМОК: пройдено 20 з 20 перевірок ===

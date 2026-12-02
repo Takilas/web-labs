@@ -1,0 +1,136 @@
+### Змінні
+@baseUrl = http://localhost:3000
+
+### ===== Рівень 1: зв'язок 1:M / M:1 =====
+### 1. Створення фармкомпанії
+# @name createManufacturer
+POST {{baseUrl}}/manufacturers
+Content-Type: application/json
+
+{
+  "name": "Ромашка Фарм",
+  "country": "Україна"
+}
+
+### 2. Створення ліків із посиланням на фармкомпанію
+@manufacturerId = {{createManufacturer.response.body.id}}
+
+# @name createMedicineL1
+POST {{baseUrl}}/medicines
+Content-Type: application/json
+
+{
+  "title": "Ібупрофен",
+  "price": 120,
+  "dosageMg": 400,
+  "isPrescriptionRequired": false,
+  "expirationDate": "2028-02-15",
+  "manufacturerId": "{{manufacturerId}}"
+}
+
+### 3. Отримання ліків з вкладеним manufacturer (relations)
+GET {{baseUrl}}/medicines/{{createMedicineL1.response.body.id}}
+
+### ===== Рівень 2: M:N, cascade, QueryBuilder =====
+### 4. Створення з діючими речовинами (нові зберігаються каскадно)
+# @name createMedicine
+POST {{baseUrl}}/medicines
+Content-Type: application/json
+
+{
+  "title": "Цитрамон",
+  "price": 45,
+  "dosageMg": 240,
+  "isPrescriptionRequired": false,
+  "expirationDate": "2028-09-01",
+  "manufacturerId": "{{manufacturerId}}",
+  "activeSubstances": [
+    { "name": "Парацетамол" },
+    { "name": "Кофеїн" }
+  ]
+}
+
+@medicineId = {{createMedicine.response.body.id}}
+
+### 5. Фільтр за назвою діючої речовини (QueryBuilder, без урахування регістру)
+GET {{baseUrl}}/medicines?substance=парацетамол
+
+### 6. Фільтр за id діючої речовини
+GET {{baseUrl}}/medicines?substance={{createMedicine.response.body.activeSubstances.0.id}}
+
+### 7. Фільтр без параметра -> 400
+GET {{baseUrl}}/medicines
+
+### ===== Рівень 3: 1:1, транзакції, агрегат =====
+### 8. Створення в одній транзакції: ліки + 1:1 + M:N -> 201
+POST {{baseUrl}}/medicines/transactional
+Content-Type: application/json
+
+{
+  "title": "Аспірин",
+  "price": 70,
+  "dosageMg": 500,
+  "isPrescriptionRequired": false,
+  "expirationDate": "2027-08-01",
+  "manufacturerId": "{{manufacturerId}}",
+  "activeSubstances": [{ "name": "Ацетилсаліцилова кислота" }],
+  "storageCondition": { "temperatureMinC": 5, "temperatureMaxC": 25, "lightProtected": true }
+}
+
+### 9. Імітація збою після збереження -> 400, відкат (рядки не записуються)
+POST {{baseUrl}}/medicines/transactional?simulateFailure=true
+Content-Type: application/json
+
+{
+  "title": "Тестовий",
+  "price": 10,
+  "dosageMg": 100,
+  "isPrescriptionRequired": false,
+  "expirationDate": "2027-08-01",
+  "activeSubstances": [{ "name": "ТестоваРечовина" }],
+  "storageCondition": { "temperatureMinC": 5, "temperatureMaxC": 25 }
+}
+
+### 10. Від'ємна ціна в транзакції -> 400, відкат
+POST {{baseUrl}}/medicines/transactional
+Content-Type: application/json
+
+{
+  "title": "Тест2",
+  "price": -100,
+  "dosageMg": 100,
+  "isPrescriptionRequired": false,
+  "expirationDate": "2027-08-01"
+}
+
+### 11. Агрегат: 1:1 + 1:M + M:N одним запитом
+GET {{baseUrl}}/medicines/{{medicineId}}/aggregate
+
+### 12. Повне оновлення з транзакцією -> 200
+PUT {{baseUrl}}/medicines/{{medicineId}}/full
+Content-Type: application/json
+
+{
+  "title": "Цитрамон Форте",
+  "price": 55,
+  "dosageMg": 500,
+  "isPrescriptionRequired": false,
+  "expirationDate": "2028-09-01",
+  "manufacturerId": "{{manufacturerId}}",
+  "activeSubstances": [{ "name": "Парацетамол" }],
+  "storageCondition": { "temperatureMinC": 15, "temperatureMaxC": 25 }
+}
+
+### 13. Часткове оновлення (PATCH)
+PATCH {{baseUrl}}/medicines/{{medicineId}}
+Content-Type: application/json
+
+{
+  "price": 60
+}
+
+### 14. Видалення -> 204, умови зберігання та записи M:N видаляються каскадно
+DELETE {{baseUrl}}/medicines/{{medicineId}}
+
+### 15. Видалення неіснуючого запису -> 404
+DELETE {{baseUrl}}/medicines/00000000-0000-0000-0000-000000000000
