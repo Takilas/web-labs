@@ -1,0 +1,173 @@
+@host = http://localhost:3000
+@json = application/json
+
+# Службові акаунти створюються при старті (лише в розробці):
+#   admin@pharmacy.local      / Admin12345   (ADMIN)
+#   pharmacist@pharmacy.local / Pharma12345  (PHARMACIST)
+# Самореєстрація завжди створює PATIENT.
+
+### ===== 1. Реєстрація =====
+
+### 201 Created (у відповіді немає passwordHash)
+POST {{host}}/auth/register
+Content-Type: {{json}}
+
+{ "email": "buyer@example.com", "password": "strongPassword123" }
+
+### 409 Conflict (повторна реєстрація тієї ж пошти)
+POST {{host}}/auth/register
+Content-Type: {{json}}
+
+{ "email": "buyer@example.com", "password": "strongPassword123" }
+
+### 400: надто слабкий пароль
+POST {{host}}/auth/register
+Content-Type: {{json}}
+
+{ "email": "weak@example.com", "password": "abc" }
+
+### 400: спроба самостійно призначити собі роль (property role should not exist)
+POST {{host}}/auth/register
+Content-Type: {{json}}
+
+{ "email": "evil@example.com", "password": "abc12345", "role": "ADMIN" }
+
+### ===== 2. Логін і профіль =====
+
+### 200 OK: accessToken у тілі, refreshToken у Set-Cookie (HttpOnly; SameSite=Strict; Path=/auth)
+# @name loginPatient
+POST {{host}}/auth/login
+Content-Type: {{json}}
+
+{ "email": "buyer@example.com", "password": "strongPassword123" }
+
+### 401: невірний пароль
+POST {{host}}/auth/login
+Content-Type: {{json}}
+
+{ "email": "buyer@example.com", "password": "wrongPassword1" }
+
+### Профіль (потрібен токен)
+GET {{host}}/auth/me
+Authorization: Bearer {{loginPatient.response.body.accessToken}}
+
+### 401: без токена
+GET {{host}}/auth/me
+
+### ===== 3. Публічний каталог =====
+
+### Без токена: лише безрецептурні ліки
+GET {{host}}/medicines
+
+### PATIENT: так само лише безрецептурні
+GET {{host}}/medicines
+Authorization: Bearer {{loginPatient.response.body.accessToken}}
+
+### ===== 4. RBAC =====
+
+### 403 Forbidden: PATIENT не може створювати ліки
+POST {{host}}/medicines
+Content-Type: {{json}}
+Authorization: Bearer {{loginPatient.response.body.accessToken}}
+
+{ "title": "Аспірин", "price": 70, "dosageMg": 500, "isPrescriptionRequired": false, "expirationDate": "2028-06-30" }
+
+### 401: без токена
+POST {{host}}/medicines
+Content-Type: {{json}}
+
+{ "title": "Аспірин", "price": 70, "dosageMg": 500, "isPrescriptionRequired": false, "expirationDate": "2028-06-30" }
+
+### Логін фармацевта
+# @name loginPharmacist
+POST {{host}}/auth/login
+Content-Type: {{json}}
+
+{ "email": "pharmacist@pharmacy.local", "password": "Pharma12345" }
+
+### Фармацевт бачить і рецептурні ліки (total: 2)
+GET {{host}}/medicines
+Authorization: Bearer {{loginPharmacist.response.body.accessToken}}
+
+### 201 Created: фармацевт створює рецептурний препарат
+# @name createRx
+POST {{host}}/medicines
+Content-Type: {{json}}
+Authorization: Bearer {{loginPharmacist.response.body.accessToken}}
+
+{ "title": "Цефтріаксон", "price": 210, "dosageMg": 1000, "isPrescriptionRequired": true, "expirationDate": "2028-03-31" }
+
+### 404: PATIENT не бачить рецептурний препарат навіть за id
+GET {{host}}/medicines/{{createRx.response.body.id}}
+Authorization: Bearer {{loginPatient.response.body.accessToken}}
+
+### 200: фармацевт бачить
+GET {{host}}/medicines/{{createRx.response.body.id}}
+Authorization: Bearer {{loginPharmacist.response.body.accessToken}}
+
+### 403: PATIENT не може видаляти
+DELETE {{host}}/medicines/{{createRx.response.body.id}}
+Authorization: Bearer {{loginPatient.response.body.accessToken}}
+
+### 204: фармацевт може
+DELETE {{host}}/medicines/{{createRx.response.body.id}}
+Authorization: Bearer {{loginPharmacist.response.body.accessToken}}
+
+### Логін адміністратора
+# @name loginAdmin
+POST {{host}}/auth/login
+Content-Type: {{json}}
+
+{ "email": "admin@pharmacy.local", "password": "Admin12345" }
+
+### 200: адмін відновлює видалений запис
+PATCH {{host}}/medicines/{{createRx.response.body.id}}/restore
+Authorization: Bearer {{loginAdmin.response.body.accessToken}}
+
+### ===== 5. Замовлення (потрібна автентифікація) =====
+
+### 401: без токена
+POST {{host}}/orders
+Content-Type: {{json}}
+
+{ "productId": "00000000-0000-4000-8000-000000000000", "quantity": 1 }
+
+### 404: PATIENT не може замовити рецептурний препарат
+POST {{host}}/orders
+Content-Type: {{json}}
+Authorization: Bearer {{loginPatient.response.body.accessToken}}
+
+{ "productId": "{{createRx.response.body.id}}", "quantity": 1 }
+
+### Свої замовлення пацієнта
+GET {{host}}/orders
+Authorization: Bearer {{loginPatient.response.body.accessToken}}
+
+### ===== 6. Життєвий цикл сесії =====
+# Виконуй підряд зверху вниз. REST Client сам зберігає й надсилає cookie refreshToken.
+
+### 6.1 Логін (cookie встановлюється)
+# @name loginSession
+POST {{host}}/auth/login
+Content-Type: {{json}}
+
+{ "email": "buyer@example.com", "password": "strongPassword123" }
+
+### 6.2 Отримання даних
+GET {{host}}/auth/me
+Authorization: Bearer {{loginSession.response.body.accessToken}}
+
+### 6.3 Оновлення сесії через cookie: нова пара токенів, cookie замінено (ротація)
+# @name refreshSession
+POST {{host}}/auth/refresh
+
+### 6.4 Новий accessToken працює
+GET {{host}}/auth/me
+Authorization: Bearer {{refreshSession.response.body.accessToken}}
+
+### 6.5 Вихід: hashedRefreshToken = NULL у БД, cookie видалено
+POST {{host}}/auth/logout
+Authorization: Bearer {{refreshSession.response.body.accessToken}}
+
+### 6.6 Повторне оновлення неможливе -> 401
+POST {{host}}/auth/refresh
