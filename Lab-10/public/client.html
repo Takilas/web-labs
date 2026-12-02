@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Онлайн-аптека · Нотифікації у реальному часі</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; background: #f4f6f8; margin: 0; padding: 24px; color: #1f2937; }
+    h1 { font-size: 22px; margin: 0 0 4px; }
+    .muted { color: #6b7280; font-size: 14px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; margin-top: 16px; }
+    .card { background: #fff; border-radius: 8px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    .card h2 { font-size: 16px; margin: 0 0 12px; }
+    input { padding: 8px; border: 1px solid #d1d5db; border-radius: 6px; width: 62%; }
+    button { padding: 8px 12px; border: 0; border-radius: 6px; background: #0f766e; color: #fff; cursor: pointer; margin-left: 4px; }
+    button.secondary { background: #6b7280; }
+    ul { list-style: none; padding: 0; margin: 12px 0 0; max-height: 220px; overflow-y: auto; font-size: 14px; }
+    li { border-bottom: 1px solid #e5e7eb; padding: 6px 0; word-break: break-word; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 12px; background: #e5e7eb; font-size: 12px; }
+    .ok { background: #dcfce7; color: #166534; }
+    .bad { background: #fee2e2; color: #991b1b; }
+  </style>
+</head>
+<body>
+  <h1>Онлайн-аптека · Нотифікації у реальному часі</h1>
+  <div class="muted">Підключення до Socket.IO: <span id="conn" class="badge bad">відключено</span> &nbsp; ID сокета: <span id="sid">—</span></div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>1. Ping / Pong</h2>
+      <button id="btnPing">Надіслати ping</button>
+      <div class="muted" style="margin-top:10px">Відповідь сервера: <b id="pong">—</b></div>
+    </div>
+
+    <div class="card">
+      <h2>2. Широкомовлення (broadcast)</h2>
+      <input id="alertText" placeholder="Текст для всіх клієнтів">
+      <button id="btnBroadcast">Надіслати</button>
+      <ul id="alerts"></ul>
+    </div>
+
+    <div class="card">
+      <h2>3. Кімната рецепта (Rooms)</h2>
+      <input id="roomId" value="prescription_" placeholder="prescription_<rxId>">
+      <button id="btnJoin">Приєднатися</button>
+      <button id="btnLeave" class="secondary">Вийти</button>
+      <div class="muted" style="margin-top:8px">Події кімнати отримуються лише підписникам цієї кімнати.</div>
+      <ul id="roomEvents"></ul>
+    </div>
+
+    <div class="card">
+      <h2>4. Server-Sent Events (стрім)</h2>
+      <div class="muted">Оновлення кожні 5 секунд від <code>/notifications/events/stream</code></div>
+      <ul id="sse"></ul>
+    </div>
+  </div>
+
+  <!-- Клієнтська бібліотека socket.io-client, що віддає сам сервер Socket.IO -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const addItem = (listId, text) => {
+      const li = document.createElement('li');
+      li.textContent = `${new Date().toLocaleTimeString('uk-UA')}  ${text}`;
+      const list = $(listId);
+      list.prepend(li);
+    };
+
+    const socket = io();
+
+    socket.on('connect', () => {
+      $('conn').textContent = 'підключено';
+      $('conn').className = 'badge ok';
+      $('sid').textContent = socket.id;
+      addItem('alerts', `Підключено, socket.id = ${socket.id}`);
+    });
+    socket.on('disconnect', () => {
+      $('conn').textContent = 'відключено';
+      $('conn').className = 'badge bad';
+    });
+
+    $('btnPing').onclick = () => socket.emit('ping');
+    socket.on('pong', (d) => { $('pong').textContent = d.timestamp; });
+
+    $('btnBroadcast').onclick = () => {
+      const text = $('alertText').value.trim();
+      if (text) socket.emit('broadcastNotification', { text });
+      $('alertText').value = '';
+    };
+    socket.on('globalAlert', (d) => addItem('alerts', `[broadcast] ${d.text}`));
+
+    $('btnJoin').onclick = () => socket.emit('joinRoom', { roomId: $('roomId').value.trim() });
+    $('btnLeave').onclick = () => socket.emit('leaveRoom', { roomId: $('roomId').value.trim() });
+    socket.on('joined', (d) => addItem('roomEvents', `Приєднано до кімнати ${d.roomId}`));
+    socket.on('left', (d) => addItem('roomEvents', `Вийшли з кімнати ${d.roomId}`));
+    socket.on('error_message', (d) => addItem('roomEvents', `Помилка: ${d.message}`));
+    socket.on('prescriptionApproved', (d) => addItem('roomEvents', `✅ Рецепт ${d.rxId} верифіковано, статус: ${d.status}`));
+    socket.on('prescriptionStatusChanged', (d) => addItem('roomEvents', `Статус рецепта ${d.rxId}: ${d.status}`));
+
+    // SSE: односторонній потік від сервера
+    const es = new EventSource('/notifications/events/stream');
+    es.onmessage = ({ data }) => {
+      const d = JSON.parse(data);
+      addItem('sse', `тік ${d.tick}: сервер ${new Date(d.serverTime).toLocaleTimeString('uk-UA')}, аптів ${d.uptimeSeconds}с, підключень: ${d.activeConnections}`);
+    };
+    es.onerror = () => addItem('sse', 'Помилка SSE-з’єднання');
+  </script>
+</body>
+</html>

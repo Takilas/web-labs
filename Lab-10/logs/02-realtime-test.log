@@ -1,0 +1,26 @@
+
+> online-store@0.0.1 test:realtime
+> node scripts/realtime-test.mjs
+
+=== ТЕСТУВАННЯ WEBSOCKET, КІМНАТ, SSE ТА EMAIL ===
+[1] ✓ ping -> pong з таймстемпом
+    pong: {"timestamp":"2026-12-02T03:23:48.920Z"}
+[2] ✓ broadcastNotification -> globalAlert отримують усі клієнти
+[3] ✓ POST /prescriptions -> 201, статус PENDING
+    id=7c70e54e-555a-41cc-b2af-66293fed47ea
+[4] ✓ joinRoom з недопустимою назвою -> error_message
+[5] ✓ joinRoom -> подія joined для Alice та Bob
+    room=prescription_7c70e54e-555a-41cc-b2af-66293fed47ea
+[6] ✓ PATCH status APPROVED -> 200, лист надіслано (emailSent=true)
+    emailSent=true
+[7] ✓ prescriptionApproved отримують учасники кімнати (Alice, Bob)
+[8] ✓ prescriptionApproved НЕ отримує клієнт поза кімнатою (Carol)
+[9] ✓ leaveRoom: після виходу Bob більше не отримує події кімнати
+    Alice отримала: 1, Bob: 0
+[10] ✓ PATCH з некоректним статусом -> 400
+[11] ✓ SSE: Content-Type text/event-stream і 2 події
+    tick=0 clients=3 | tick=1 clients=3
+[12] ✓ SSE: інтервал між подіями ≈ 5 секунд
+    інтервал: 5001 мс
+
+=== ПІДСУМОК: пройдено 12 з 12 перевірок ===

@@ -1,0 +1,43 @@
+### Змінні
+@baseUrl = http://localhost:3000
+
+### 1. Створення рецепта (кімната буде prescription_<id>)
+# @name createPrescription
+POST {{baseUrl}}/prescriptions
+Content-Type: application/json
+
+{
+  "customerEmail": "client@example.com"
+}
+
+### 2. Отримання рецепта
+GET {{baseUrl}}/prescriptions/{{createPrescription.response.body.id}}
+
+### 3. Верифікація рецепта: WebSocket у кімнату + лист покупцю
+PATCH {{baseUrl}}/prescriptions/{{createPrescription.response.body.id}}/status
+Content-Type: application/json
+
+{
+  "status": "APPROVED",
+  "customerEmail": "client@example.com"
+}
+
+### 4. Відхилення рецепта (подія prescriptionStatusChanged, без листа)
+PATCH {{baseUrl}}/prescriptions/{{createPrescription.response.body.id}}/status
+Content-Type: application/json
+
+{
+  "status": "REJECTED"
+}
+
+### 5. Некоректний статус -> 400
+PATCH {{baseUrl}}/prescriptions/{{createPrescription.response.body.id}}/status
+Content-Type: application/json
+
+{
+  "status": "UNKNOWN"
+}
+
+### 6. SSE-потік (у VS Code відкриється як текст; у браузері — client.html)
+GET {{baseUrl}}/notifications/events/stream
+Accept: text/event-stream

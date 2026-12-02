@@ -1,0 +1,52 @@
+
+> online-store@0.0.1 start
+> nest start
+
+[Nest] 450  - 12/02/2026, 3:23:24 AM     LOG [NestFactory] Starting Nest application...
+[Nest] 450  - 12/02/2026, 3:23:24 AM     LOG [InstanceLoader] TypeOrmModule dependencies initialized +23ms
+[Nest] 450  - 12/02/2026, 3:23:24 AM     LOG [InstanceLoader] AppModule dependencies initialized +0ms
+[Nest] 450  - 12/02/2026, 3:23:24 AM     LOG [InstanceLoader] NotificationsModule dependencies initialized +0ms
+[Nest] 450  - 12/02/2026, 3:23:24 AM     LOG [InstanceLoader] TypeOrmCoreModule dependencies initialized +45ms
+[Nest] 450  - 12/02/2026, 3:23:24 AM     LOG [InstanceLoader] TypeOrmModule dependencies initialized +0ms
+[Nest] 450  - 12/02/2026, 3:23:24 AM     LOG [InstanceLoader] TypeOrmModule dependencies initialized +0ms
+[Nest] 450  - 12/02/2026, 3:23:24 AM     LOG [InstanceLoader] TypeOrmModule dependencies initialized +0ms
+[Nest] 450  - 12/02/2026, 3:23:24 AM     LOG [InstanceLoader] ManufacturersModule dependencies initialized +1ms
+[Nest] 450  - 12/02/2026, 3:23:24 AM     LOG [InstanceLoader] MedicinesModule dependencies initialized +0ms
+[Nest] 450  - 12/02/2026, 3:23:24 AM     LOG [InstanceLoader] PrescriptionsModule dependencies initialized +0ms
+[Nest] 450  - 12/02/2026, 3:23:24 AM     LOG [WebSocketsController] EventsGateway subscribed to the "ping" message +16ms
+[Nest] 450  - 12/02/2026, 3:23:24 AM     LOG [WebSocketsController] EventsGateway subscribed to the "broadcastNotification" message +0ms
+[Nest] 450  - 12/02/2026, 3:23:24 AM     LOG [WebSocketsController] EventsGateway subscribed to the "joinRoom" message +0ms
+[Nest] 450  - 12/02/2026, 3:23:24 AM     LOG [WebSocketsController] EventsGateway subscribed to the "leaveRoom" message +0ms
+[Nest] 450  - 12/02/2026, 3:23:24 AM     LOG [RoutesResolver] AppController {/}: +1ms
+[Nest] 450  - 12/02/2026, 3:23:24 AM     LOG [RouterExplorer] Mapped {/, GET} route +2ms
+[Nest] 450  - 12/02/2026, 3:23:24 AM     LOG [RoutesResolver] ManufacturersController {/manufacturers}: +0ms
+[Nest] 450  - 12/02/2026, 3:23:24 AM     LOG [RouterExplorer] Mapped {/manufacturers, GET} route +0ms
+[Nest] 450  - 12/02/2026, 3:23:24 AM     LOG [RouterExplorer] Mapped {/manufacturers, POST} route +0ms
+[Nest] 450  - 12/02/2026, 3:23:24 AM     LOG [RoutesResolver] MedicinesController {/medicines}: +1ms
+[Nest] 450  - 12/02/2026, 3:23:24 AM     LOG [RouterExplorer] Mapped {/medicines, GET} route +0ms
+[Nest] 450  - 12/02/2026, 3:23:24 AM     LOG [RouterExplorer] Mapped {/medicines/:id, GET} route +0ms
+[Nest] 450  - 12/02/2026, 3:23:24 AM     LOG [RouterExplorer] Mapped {/medicines/:id/aggregate, GET} route +0ms
+[Nest] 450  - 12/02/2026, 3:23:24 AM     LOG [RouterExplorer] Mapped {/medicines, POST} route +1ms
+[Nest] 450  - 12/02/2026, 3:23:24 AM     LOG [RouterExplorer] Mapped {/medicines/transactional, POST} route +0ms
+[Nest] 450  - 12/02/2026, 3:23:24 AM     LOG [RouterExplorer] Mapped {/medicines/:id/full, PUT} route +0ms
+[Nest] 450  - 12/02/2026, 3:23:24 AM     LOG [RouterExplorer] Mapped {/medicines/:id, PATCH} route +0ms
+[Nest] 450  - 12/02/2026, 3:23:24 AM     LOG [RouterExplorer] Mapped {/medicines/:id, DELETE} route +0ms
+[Nest] 450  - 12/02/2026, 3:23:24 AM     LOG [RoutesResolver] NotificationsController {/notifications}: +1ms
+[Nest] 450  - 12/02/2026, 3:23:24 AM     LOG [RouterExplorer] Mapped {/notifications/events/stream, GET} route +0ms
+[Nest] 450  - 12/02/2026, 3:23:24 AM     LOG [RoutesResolver] PrescriptionsController {/prescriptions}: +0ms
+[Nest] 450  - 12/02/2026, 3:23:24 AM     LOG [RouterExplorer] Mapped {/prescriptions, POST} route +0ms
+[Nest] 450  - 12/02/2026, 3:23:24 AM     LOG [RouterExplorer] Mapped {/prescriptions/:id, GET} route +0ms
+[Nest] 450  - 12/02/2026, 3:23:24 AM     LOG [RouterExplorer] Mapped {/prescriptions/:id/status, PATCH} route +0ms
+[Nest] 450  - 12/02/2026, 3:23:24 AM     LOG [NestApplication] Nest application successfully started +1ms
+[Nest] 450  - 12/02/2026, 3:23:30 AM     LOG [EventsGateway] Клієнт підключився: R5n39fcTfRPDft-AAAAA
+[Nest] 450  - 12/02/2026, 3:23:30 AM     LOG [EventsGateway] Клієнт підключився: LE4mhTZvX72X7eJqAAAB
+[Nest] 450  - 12/02/2026, 3:23:30 AM     LOG [EventsGateway] Клієнт підключився: icMkdwyhP_fSVeRuAAAC
+[Nest] 450  - 12/02/2026, 3:23:30 AM     LOG [EventsGateway] Клієнт R5n39fcTfRPDft-AAAAA приєднався до кімнати: prescription_ec086251-49f0-445c-a72c-fbad3913c139
+[Nest] 450  - 12/02/2026, 3:23:30 AM     LOG [EventsGateway] Клієнт LE4mhTZvX72X7eJqAAAB приєднався до кімнати: prescription_ec086251-49f0-445c-a72c-fbad3913c139
+[Nest] 450  - 12/02/2026, 3:23:31 AM     LOG [EventsGateway] Сповіщення надіслано в кімнату prescription_ec086251-49f0-445c-a72c-fbad3913c139: prescriptionApproved
+[Nest] 450  - 12/02/2026, 3:23:31 AM     LOG [MailService] Лист успішно надіслано на адресу client@example.com (Message ID: <5b63ed64-7d24-9711-1216-d38dfedf6c33@store.local>)
+[Nest] 450  - 12/02/2026, 3:23:31 AM     LOG [EventsGateway] Клієнт LE4mhTZvX72X7eJqAAAB покинув кімнату: prescription_ec086251-49f0-445c-a72c-fbad3913c139
+[Nest] 450  - 12/02/2026, 3:23:32 AM     LOG [EventsGateway] Сповіщення надіслано в кімнату prescription_ec086251-49f0-445c-a72c-fbad3913c139: prescriptionStatusChanged
+[Nest] 450  - 12/02/2026, 3:23:42 AM     LOG [EventsGateway] Клієнт відключився: R5n39fcTfRPDft-AAAAA
+[Nest] 450  - 12/02/2026, 3:23:42 AM     LOG [EventsGateway] Клієнт відключився: LE4mhTZvX72X7eJqAAAB
+[Nest] 450  - 12/02/2026, 3:23:42 AM     LOG [EventsGateway] Клієнт відключився: icMkdwyhP_fSVeRuAAAC
