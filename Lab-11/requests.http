@@ -1,0 +1,66 @@
+### Змінні
+@baseUrl = http://localhost:3000
+
+### 1. Вхід адміністратора -> отримуємо JWT
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin@store.local",
+  "password": "admin12345"
+}
+
+@token = {{login.response.body.accessToken}}
+
+### 2. Створення без токена -> 401 Unauthorized
+POST {{baseUrl}}/medicines
+Content-Type: application/json
+
+{
+  "title": "Цитрамон",
+  "price": 45,
+  "dosageMg": 240,
+  "isPrescriptionRequired": false,
+  "expirationDate": "2028-09-01"
+}
+
+### 3. Створення з токеном -> 201 Created
+# @name createMedicine
+POST {{baseUrl}}/medicines
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "Цитрамон",
+  "price": 45,
+  "dosageMg": 240,
+  "isPrescriptionRequired": false,
+  "expirationDate": "2028-09-01"
+}
+
+### 4. Некоректні дані (від'ємна ціна, порожня назва, прострочена дата) -> 400
+POST {{baseUrl}}/medicines
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "title": "",
+  "price": -10,
+  "dosageMg": 0,
+  "isPrescriptionRequired": false,
+  "expirationDate": "2020-01-01"
+}
+
+### 5. Пошук за діючою речовиною (без токена, публічний маршрут)
+GET {{baseUrl}}/medicines?substance=Парацетамол
+
+### 6. Видалення без токена -> 401
+DELETE {{baseUrl}}/medicines/{{createMedicine.response.body.id}}
+
+### 7. Видалення з токеном -> 204 No Content
+DELETE {{baseUrl}}/medicines/{{createMedicine.response.body.id}}
+Authorization: Bearer {{token}}
+
+### 8. OpenAPI-специфікація (JSON)
+GET {{baseUrl}}/api/docs-json

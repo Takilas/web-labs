@@ -1,0 +1,22 @@
+### GET /api/docs (Swagger UI)
+HTTP 200 text/html; charset=utf-8
+### GET /api/docs-json (OpenAPI)
+openapi: 3.0.0
+title: Онлайн-аптека · E-Commerce Platform API
+security scheme: {"scheme":"bearer","bearerFormat":"JWT","type":"http"}
+paths: /, /manufacturers, /medicines, /medicines/{id}, /medicines/{id}/aggregate, /medicines/transactional, /medicines/{id}/full, /auth/login, /notifications/events/stream, /prescriptions, /prescriptions/{id}, /prescriptions/{id}/status
+### POST /medicines без токена
+{"message":"Відсутній токен авторизації","error":"Unauthorized","statusCode":401}
+HTTP 401
+### POST /auth/login
+token received: 183 chars
+### POST /medicines з токеном, валідні дані
+{"id":"a6ff9711-e3ad-4fd5-a0c6-b8d0e61504f2","title":"Цитрамон","price":"45.00","dosageMg":240,"isPrescriptionRequired":false,"expirationDate":"2028-09-01","manufacturer":null,"activeSubstances":[],"storageCondition":null}
+HTTP 201
+### POST /medicines з токеном, некоректні дані
+{"message":["title не може бути порожнім","price не може бути від'ємною","dosageMg має бути додатним","expirationDate має бути датою у форматі YYYY-MM-DD, яка ще не минула"],"error":"Bad Request","statusCode":400}
+HTTP 400
+### DELETE без токена
+HTTP 401
+### DELETE з токеном
+HTTP 204

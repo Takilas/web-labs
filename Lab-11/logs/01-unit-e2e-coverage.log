@@ -1,0 +1,49 @@
+
+> online-store@0.0.1 test:cov
+> node --experimental-vm-modules node_modules/jest/bin/jest.js --coverage
+
+(node:1766) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS test/medicines.e2e-spec.ts
+PASS src/medicines/medicines.controller.spec.ts
+PASS src/medicines/medicines.service.spec.ts
+PASS src/medicines/dto/create-medicine.dto.spec.ts
+------------------------------------|---------|----------|---------|---------|--------------------------------------------------------------
+File                                | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                                            
+------------------------------------|---------|----------|---------|---------|--------------------------------------------------------------
+All files                           |    59.5 |    58.22 |    52.7 |   57.73 |                                                              
+ src                                |      75 |       75 |   33.33 |   66.66 |                                                              
+  app.controller.ts                 |      80 |       75 |      50 |      75 | 10                                                           
+  app.service.ts                    |   66.66 |      100 |       0 |      50 | 6                                                            
+ src/auth                           |     100 |     87.5 |     100 |     100 |                                                              
+  auth.controller.ts                |     100 |       75 |     100 |     100 | 9-23                                                         
+  auth.service.ts                   |     100 |    92.85 |     100 |     100 | 13                                                           
+  jwt-auth.guard.ts                 |     100 |       90 |     100 |     100 | 12                                                           
+ src/auth/dto                       |     100 |      100 |     100 |     100 |                                                              
+  login.dto.ts                      |     100 |      100 |     100 |     100 |                                                              
+ src/common/validators              |    90.9 |    83.33 |     100 |     100 |                                                              
+  is-future-date.decorator.ts       |    90.9 |    83.33 |     100 |     100 | 16                                                           
+ src/manufacturers                  |   66.66 |       75 |   33.33 |      60 |                                                              
+  manufacturers.controller.ts       |   71.42 |       75 |   33.33 |   66.66 | 10,15                                                        
+  manufacturers.service.ts          |      60 |       75 |   33.33 |      50 | 14-18                                                        
+ src/medicines                      |   60.74 |    51.68 |   76.92 |   60.39 |                                                              
+  medicines.controller.ts           |   90.47 |    79.16 |   77.77 |      90 | 78,147                                                       
+  medicines.service.ts              |   53.48 |    41.53 |   76.47 |   53.08 | 51-61,77,106-126,147,149,151,157,200,217-228,237-243,253-271 
+ src/medicines/dto                  |   88.23 |      100 |      50 |   88.23 |                                                              
+  create-medicine.dto.ts            |   88.23 |      100 |      50 |   88.23 | 138,147                                                      
+ src/notifications                  |   46.15 |    61.11 |    8.33 |   41.66 |                                                              
+  events.gateway.ts                 |      36 |       50 |       0 |   33.33 | 24-28,33,38,49-57,65-77                                      
+  mail.service.ts                   |   57.14 |      100 |       0 |      50 | 19-28                                                        
+  notifications.controller.ts       |   71.42 |       75 |   33.33 |   66.66 | 14-15                                                        
+ src/notifications/templates        |   16.66 |        0 |       0 |   16.66 |                                                              
+  prescription-approved.template.ts |   16.66 |        0 |       0 |   16.66 | 9-21                                                         
+ src/prescriptions                  |   26.92 |    43.75 |   22.22 |      24 |                                                              
+  prescriptions.controller.ts       |   66.66 |       75 |      25 |    62.5 | 14,19,28                                                     
+  prescriptions.service.ts          |    18.6 |    33.33 |      20 |   16.66 | 38-127                                                       
+------------------------------------|---------|----------|---------|---------|--------------------------------------------------------------
+
+Test Suites: 4 passed, 4 total
+Tests:       31 passed, 31 total
+Snapshots:   0 total
+Time:        2.789 s, estimated 4 s
+Ran all test suites.

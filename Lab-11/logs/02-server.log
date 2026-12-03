@@ -1,0 +1,44 @@
+
+> online-store@0.0.1 start
+> nest start
+
+[Nest] 1370  - 12/02/2026, 3:29:43 AM     LOG [NestFactory] Starting Nest application...
+[Nest] 1370  - 12/02/2026, 3:29:43 AM     LOG [InstanceLoader] TypeOrmModule dependencies initialized +26ms
+[Nest] 1370  - 12/02/2026, 3:29:43 AM     LOG [InstanceLoader] JwtModule dependencies initialized +0ms
+[Nest] 1370  - 12/02/2026, 3:29:43 AM     LOG [InstanceLoader] AppModule dependencies initialized +1ms
+[Nest] 1370  - 12/02/2026, 3:29:43 AM     LOG [InstanceLoader] NotificationsModule dependencies initialized +0ms
+[Nest] 1370  - 12/02/2026, 3:29:43 AM     LOG [InstanceLoader] AuthModule dependencies initialized +0ms
+[Nest] 1370  - 12/02/2026, 3:29:44 AM     LOG [InstanceLoader] TypeOrmCoreModule dependencies initialized +25ms
+[Nest] 1370  - 12/02/2026, 3:29:44 AM     LOG [InstanceLoader] TypeOrmModule dependencies initialized +0ms
+[Nest] 1370  - 12/02/2026, 3:29:44 AM     LOG [InstanceLoader] TypeOrmModule dependencies initialized +0ms
+[Nest] 1370  - 12/02/2026, 3:29:44 AM     LOG [InstanceLoader] TypeOrmModule dependencies initialized +0ms
+[Nest] 1370  - 12/02/2026, 3:29:44 AM     LOG [InstanceLoader] ManufacturersModule dependencies initialized +1ms
+[Nest] 1370  - 12/02/2026, 3:29:44 AM     LOG [InstanceLoader] PrescriptionsModule dependencies initialized +0ms
+[Nest] 1370  - 12/02/2026, 3:29:44 AM     LOG [InstanceLoader] MedicinesModule dependencies initialized +0ms
+[Nest] 1370  - 12/02/2026, 3:29:44 AM     LOG [WebSocketsController] EventsGateway subscribed to the "ping" message +46ms
+[Nest] 1370  - 12/02/2026, 3:29:44 AM     LOG [WebSocketsController] EventsGateway subscribed to the "broadcastNotification" message +0ms
+[Nest] 1370  - 12/02/2026, 3:29:44 AM     LOG [WebSocketsController] EventsGateway subscribed to the "joinRoom" message +0ms
+[Nest] 1370  - 12/02/2026, 3:29:44 AM     LOG [WebSocketsController] EventsGateway subscribed to the "leaveRoom" message +0ms
+[Nest] 1370  - 12/02/2026, 3:29:44 AM     LOG [RoutesResolver] AppController {/}: +2ms
+[Nest] 1370  - 12/02/2026, 3:29:44 AM     LOG [RouterExplorer] Mapped {/, GET} route +2ms
+[Nest] 1370  - 12/02/2026, 3:29:44 AM     LOG [RoutesResolver] ManufacturersController {/manufacturers}: +0ms
+[Nest] 1370  - 12/02/2026, 3:29:44 AM     LOG [RouterExplorer] Mapped {/manufacturers, GET} route +0ms
+[Nest] 1370  - 12/02/2026, 3:29:44 AM     LOG [RouterExplorer] Mapped {/manufacturers, POST} route +1ms
+[Nest] 1370  - 12/02/2026, 3:29:44 AM     LOG [RoutesResolver] MedicinesController {/medicines}: +0ms
+[Nest] 1370  - 12/02/2026, 3:29:44 AM     LOG [RouterExplorer] Mapped {/medicines, GET} route +0ms
+[Nest] 1370  - 12/02/2026, 3:29:44 AM     LOG [RouterExplorer] Mapped {/medicines/:id, GET} route +1ms
+[Nest] 1370  - 12/02/2026, 3:29:44 AM     LOG [RouterExplorer] Mapped {/medicines/:id/aggregate, GET} route +0ms
+[Nest] 1370  - 12/02/2026, 3:29:44 AM     LOG [RouterExplorer] Mapped {/medicines, POST} route +1ms
+[Nest] 1370  - 12/02/2026, 3:29:44 AM     LOG [RouterExplorer] Mapped {/medicines/transactional, POST} route +0ms
+[Nest] 1370  - 12/02/2026, 3:29:44 AM     LOG [RouterExplorer] Mapped {/medicines/:id/full, PUT} route +1ms
+[Nest] 1370  - 12/02/2026, 3:29:44 AM     LOG [RouterExplorer] Mapped {/medicines/:id, PATCH} route +0ms
+[Nest] 1370  - 12/02/2026, 3:29:44 AM     LOG [RouterExplorer] Mapped {/medicines/:id, DELETE} route +0ms
+[Nest] 1370  - 12/02/2026, 3:29:44 AM     LOG [RoutesResolver] AuthController {/auth}: +0ms
+[Nest] 1370  - 12/02/2026, 3:29:44 AM     LOG [RouterExplorer] Mapped {/auth/login, POST} route +1ms
+[Nest] 1370  - 12/02/2026, 3:29:44 AM     LOG [RoutesResolver] NotificationsController {/notifications}: +0ms
+[Nest] 1370  - 12/02/2026, 3:29:44 AM     LOG [RouterExplorer] Mapped {/notifications/events/stream, GET} route +0ms
+[Nest] 1370  - 12/02/2026, 3:29:44 AM     LOG [RoutesResolver] PrescriptionsController {/prescriptions}: +0ms
+[Nest] 1370  - 12/02/2026, 3:29:44 AM     LOG [RouterExplorer] Mapped {/prescriptions, POST} route +0ms
+[Nest] 1370  - 12/02/2026, 3:29:44 AM     LOG [RouterExplorer] Mapped {/prescriptions/:id, GET} route +0ms
+[Nest] 1370  - 12/02/2026, 3:29:44 AM     LOG [RouterExplorer] Mapped {/prescriptions/:id/status, PATCH} route +0ms
+[Nest] 1370  - 12/02/2026, 3:29:44 AM     LOG [NestApplication] Nest application successfully started +2ms
